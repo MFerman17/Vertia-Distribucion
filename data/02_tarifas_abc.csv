@@ -1,0 +1,9 @@
+tipo,partida,inductor,inversion,vida_util,importe_anual,total_inductor,coste_unitario
+OPEX,Gestión de pedidos,pedidos_pond,,,380000.0,89101.75,4.264787167479875
+OPEX,Almacén y preparación,lineas,,,1500000.0,1099367.41539827,1.3644210106560164
+OPEX,Transporte,entregas_pond,,,2050000.0,122069.916,16.79365454793956
+OPEX,Fuerza comercial,visitas,,,1150000.0,22456.0,51.21125757035981
+OPEX,Atención al cliente,incidencias,,,180000.0,3554.0,50.64715813168261
+CAPEX,Almacén e instalaciones,lineas,10400000.0,20.0,520000.0,1099367.41539827,0.47299928369408567
+CAPEX,Flota de reparto,entregas_pond,2640000.0,8.0,330000.0,122069.916,2.7033687808878315
+CAPEX,Sistemas ERP/EDI,pedidos_pond,1300000.0,5.0,260000.0,89101.75,2.9180122724862305
