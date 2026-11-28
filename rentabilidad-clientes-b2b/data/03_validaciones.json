@@ -1,0 +1,107 @@
+[
+ {
+  "comprobacion": "Número de clientes",
+  "ok": true,
+  "detalle": "5.000 filas"
+ },
+ {
+  "comprobacion": "Identificadores únicos",
+  "ok": true,
+  "detalle": "sin duplicados"
+ },
+ {
+  "comprobacion": "Sin valores vacíos",
+  "ok": true,
+  "detalle": "0 celdas vacías"
+ },
+ {
+  "comprobacion": "Sin inductores negativos",
+  "ok": true,
+  "detalle": "pedidos, líneas, entregas, visitas, incidencias ≥ 0"
+ },
+ {
+  "comprobacion": "Cuadre OPEX · Gestión de pedidos",
+  "ok": true,
+  "detalle": "asignado 380.000,00 € = partida 380.000,00 €"
+ },
+ {
+  "comprobacion": "Cuadre OPEX · Almacén y preparación",
+  "ok": true,
+  "detalle": "asignado 1.500.000,00 € = partida 1.500.000,00 €"
+ },
+ {
+  "comprobacion": "Cuadre OPEX · Transporte",
+  "ok": true,
+  "detalle": "asignado 2.050.000,00 € = partida 2.050.000,00 €"
+ },
+ {
+  "comprobacion": "Cuadre OPEX · Fuerza comercial",
+  "ok": true,
+  "detalle": "asignado 1.150.000,00 € = partida 1.150.000,00 €"
+ },
+ {
+  "comprobacion": "Cuadre OPEX · Atención al cliente",
+  "ok": true,
+  "detalle": "asignado 180.000,00 € = partida 180.000,00 €"
+ },
+ {
+  "comprobacion": "Cuadre CAPEX · Almacén e instalaciones",
+  "ok": true,
+  "detalle": "asignado 520.000,00 € = partida 520.000,00 €"
+ },
+ {
+  "comprobacion": "Cuadre CAPEX · Flota de reparto",
+  "ok": true,
+  "detalle": "asignado 330.000,00 € = partida 330.000,00 €"
+ },
+ {
+  "comprobacion": "Cuadre CAPEX · Sistemas ERP/EDI",
+  "ok": true,
+  "detalle": "asignado 260.000,00 € = partida 260.000,00 €"
+ },
+ {
+  "comprobacion": "Amortización Almacén e instalaciones",
+  "ok": true,
+  "detalle": "10.400.000 € / 20 años = 520.000,00 €/año"
+ },
+ {
+  "comprobacion": "Amortización Flota de reparto",
+  "ok": true,
+  "detalle": "2.640.000 € / 8 años = 330.000,00 €/año"
+ },
+ {
+  "comprobacion": "Amortización Sistemas ERP/EDI",
+  "ok": true,
+  "detalle": "1.300.000 € / 5 años = 260.000,00 €/año"
+ },
+ {
+  "comprobacion": "Ventas netas = brutas − descuentos",
+  "ok": true,
+  "detalle": "50.320.999,08 €"
+ },
+ {
+  "comprobacion": "Margen de contribución = MB − OPEX − amortización",
+  "ok": true,
+  "detalle": "2.898.154,97 €"
+ },
+ {
+  "comprobacion": "Margen cliente = contribución − crédito",
+  "ok": true,
+  "detalle": "2.526.936,75 €"
+ },
+ {
+  "comprobacion": "Rentables + no rentables = margen total",
+  "ok": true,
+  "detalle": "suma de las dos partes"
+ },
+ {
+  "comprobacion": "Descuentos entre 0 % y 19 %",
+  "ok": true,
+  "detalle": "máx. 18,3 %"
+ },
+ {
+  "comprobacion": "Escenario neutro reproduce el caso base",
+  "ok": true,
+  "detalle": "palancas a cero"
+ }
+]

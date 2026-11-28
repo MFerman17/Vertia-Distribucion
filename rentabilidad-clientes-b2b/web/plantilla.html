@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué clientes ganan dinero de verdad? · Rentabilidad por cliente B2B · Maikol Ferman</title>
+<meta name="description" content="Caso ficticio: rentabilidad de 5.000 clientes B2B de un distribuidor con costes por actividad (ABC), OPEX y CAPEX. Python, Excel y web interactiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div class="viz-root">
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <span class="brand">Vertia Distribución <span class="muted">· rentabilidad por cliente</span></span>
+    <span class="badge">Caso ficticio · datos simulados</span>
+    <nav class="toc" aria-label="Secciones">
+      <a href="#empresa">Empresa</a><a href="#cascada">Cascada</a><a href="#capex">CAPEX</a><a href="#abc">Método ABC</a>
+      <a href="#concentracion">Concentración</a><a href="#mapa">Mapa</a><a href="#explorador">Explorador</a><a href="#simulador">Simulador</a><a href="#metodo">Validación</a>
+    </nav>
+    <button id="tema" class="ghost" type="button" aria-label="Cambiar tema claro u oscuro">◐</button>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <p class="eyebrow">Análisis de rentabilidad por cliente · costes por actividad (ABC)</p>
+  <h1>Uno de cada tres clientes <em>cuesta más de lo que deja</em></h1>
+  <p class="lead">Un distribuidor ficticio abastece a 5.000 comercios minoristas. Facturar más no equivale a ganar más: cada pedido, entrega, visita y día de cobro tiene un coste. Este estudio lo asigna cliente a cliente, separa el gasto operativo (OPEX) de la inversión (CAPEX) y mide quién genera el margen y quién lo consume.</p>
+  <div class="kpis" id="kpis"></div>
+  <p class="foot">Margen cliente = margen de contribución − coste de financiar su crédito. Cálculo en Python, replicado en Excel y en esta página; las tres versiones cuadran al céntimo (ver <a href="#metodo">validación</a>).</p>
+</section>
+
+<section class="sec wrap" id="empresa">
+  <div class="sec-head"><span class="num">01</span><div>
+    <p class="eyebrow">La cartera de clientes</p>
+    <h2 id="t-empresa">Las gasolineras son 1 de cada 4 clientes, pero solo el 7 % de las ventas</h2>
+    <p class="sub">Peso de cada segmento en número de clientes y en ventas netas.</p>
+  </div></div>
+  <div class="card"><div id="c-mix" class="chart"></div><div class="legend" id="lg-mix"></div></div>
+  <details class="tabla"><summary>Ver tabla de segmentos</summary><div id="tb-seg"></div></details>
+</section>
+
+<section class="sec wrap" id="cascada">
+  <div class="sec-head"><span class="num">02</span><div>
+    <p class="eyebrow">Cuenta de resultados</p>
+    <h2 id="t-cascada">Del margen bruto al EBIT: servir a los clientes consume el 70 % del margen</h2>
+    <p class="sub">Cascada desde el margen bruto. Barras lisas: gasto operativo (OPEX). Barras rayadas: amortización de inversiones (CAPEX).</p>
+  </div></div>
+  <div class="card"><div id="c-cascada" class="chart"></div></div>
+  <p class="foot" id="f-cascada"></p>
+  <details class="tabla"><summary>Ver cuenta de resultados completa</summary><div id="tb-pl"></div></details>
+</section>
+
+<section class="sec wrap" id="capex">
+  <div class="sec-head"><span class="num">03</span><div>
+    <p class="eyebrow">OPEX frente a CAPEX</p>
+    <h2>Una inversión no es un coste del año: lo es su amortización</h2>
+    <p class="sub">Cada barra es la inversión total, dividida en tantos tramos como años de vida útil. Lo que se asigna a los clientes este año es un solo tramo.</p>
+  </div></div>
+  <div class="capex-grid" id="c-capex"></div>
+  <p class="foot">Amortización lineal: inversión ÷ vida útil. El gasto operativo (OPEX), en cambio, se consume dentro del año y entra entero en la cuenta de resultados.</p>
+</section>
+
+<section class="sec wrap" id="abc">
+  <div class="sec-head"><span class="num">04</span><div>
+    <p class="eyebrow">El método: costes por actividad (ABC)</p>
+    <h2>Cada euro de coste viaja hasta el cliente que lo provoca</h2>
+    <p class="sub">Flujo del coste de servir (6,64 M€ de OPEX y amortización más 0,37 M€ de coste del crédito) desde cada partida hasta cada segmento.</p>
+  </div></div>
+  <div class="card"><div id="c-sankey" class="chart"></div></div>
+  <p class="foot">Coste unitario = importe anual de la partida ÷ total de su inductor. Coste de un cliente = su inductor × coste unitario. Los gastos de estructura (1,4 M€) no se reparten: ningún cliente los provoca.</p>
+  <details class="tabla" open><summary>Costes unitarios de cada partida</summary><div id="tb-tarifas"></div></details>
+  <div class="sec-head small"><div>
+    <h3 id="t-heat">Por cada 100 € vendidos, servir a una gasolinera cuesta varias veces lo que servir a una cadena</h3>
+    <p class="sub">Coste de servir por cada 100 € de ventas netas, por actividad y segmento. Cuanto más oscura la celda, mayor el coste.</p>
+  </div></div>
+  <div class="card"><div id="c-heat" class="chart"></div><div class="ramp" id="lg-heat"></div></div>
+</section>
+
+<section class="sec wrap" id="concentracion">
+  <div class="sec-head"><span class="num">05</span><div>
+    <p class="eyebrow">Concentración</p>
+    <h2 id="t-conc">Las ventas siguen la regla del 80/20; el margen va más allá</h2>
+    <p class="sub">Izquierda: ventas acumuladas, de mayor a menor cliente. Derecha: margen acumulado, de cliente más rentable a menos rentable (curva de la ballena).</p>
+  </div></div>
+  <div class="duo">
+    <div class="card"><h4>Curva de Pareto · ventas</h4><div id="c-pareto" class="chart"></div></div>
+    <div class="card"><h4>Curva de la ballena · margen</h4><div id="c-ballena" class="chart"></div></div>
+  </div>
+  <p class="foot" id="f-conc"></p>
+</section>
+
+<section class="sec wrap" id="mapa">
+  <div class="sec-head"><span class="num">06</span><div>
+    <p class="eyebrow">Mapa de los 5.000 clientes</p>
+    <h2 id="t-mapa">El tamaño protege, pero no siempre</h2>
+    <p class="sub">Cada punto es un cliente: ventas netas (escala logarítmica) frente a margen por cada 100 € vendidos. Azul: rentable. Rojo: no rentable. Pulsa un punto para abrir su ficha.</p>
+  </div></div>
+  <div class="card"><div class="legend" id="lg-mapa"></div><div id="c-mapa" class="multiples"></div></div>
+  <p class="foot" id="f-mapa"></p>
+  <div class="sec-head small"><div>
+    <h3 id="t-intens">El servicio a medida convierte en no rentables a clientes grandes</h3>
+    <p class="sub">Porcentaje de clientes no rentables según exijan o no servicio intensivo (entregas urgentes y visitas extra).</p>
+  </div></div>
+  <div class="card"><div class="legend" id="lg-intens"></div><div id="c-intens" class="chart"></div></div>
+</section>
+
+<section class="sec wrap" id="explorador">
+  <div class="sec-head"><span class="num">07</span><div>
+    <p class="eyebrow">Explorador de clientes</p>
+    <h2>La cuenta de resultados de un solo cliente</h2>
+    <p class="sub">Elige un cliente para ver cómo se transforma su venta en margen, partida a partida.</p>
+  </div></div>
+  <div class="controls">
+    <label>Cliente <input id="ex-id" list="ex-lista" value="C0001" size="8" autocomplete="off"></label>
+    <datalist id="ex-lista"></datalist>
+    <label>Segmento <select id="ex-seg"><option value="-1">Todos</option></select></label>
+    <button id="ex-rand-neg" type="button">Cliente no rentable al azar</button>
+    <button id="ex-rand-pos" type="button" class="ghost">Rentable al azar</button>
+  </div>
+  <div class="explorer">
+    <div class="card ficha" id="ex-ficha"></div>
+    <div class="card"><div id="c-cliente" class="chart"></div><p class="foot" id="f-cliente"></p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="simulador">
+  <div class="sec-head"><span class="num">08</span><div>
+    <p class="eyebrow">Simulador de palancas</p>
+    <h2>¿Qué cambiaría si la empresa actuara sobre su forma de servir?</h2>
+    <p class="sub">Tres palancas comerciales, recalculadas sobre los 5.000 clientes en tu navegador con el mismo modelo que Python.</p>
+  </div></div>
+  <div class="sim">
+    <div class="card palancas">
+      <label class="lever"><span>Pedido mínimo <b id="v-min">sin mínimo</b></span>
+        <input type="range" id="p-min" min="0" max="600" step="50" value="0"></label>
+      <p class="hint">Los clientes con ticket inferior agrupan sus compras en menos pedidos.</p>
+      <label class="lever check"><input type="checkbox" id="p-vis"> <span>Ajustar visitas en exceso a la frecuencia de su segmento</span></label>
+      <p class="hint" id="h-vis"></p>
+      <label class="lever"><span>Recargo por entrega urgente <b id="v-rec">0 €</b></span>
+        <input type="range" id="p-rec" min="0" max="30" step="5" value="0"></label>
+      <p class="hint">Ingreso que se cobra a los clientes de servicio intensivo por cada urgencia.</p>
+      <div class="presets"><span class="muted">Escenarios verificados con Python:</span> <span id="presets"></span></div>
+    </div>
+    <div class="card">
+      <div class="sim-kpis" id="sim-kpis"></div>
+      <div class="legend" id="lg-sim"></div>
+      <div id="c-sim" class="chart"></div>
+      <p class="py-check" id="sim-check"></p>
+    </div>
+  </div>
+  <p class="foot"><b>Supuestos del simulador.</b> Las ventas de cada cliente no cambian (nadie se va por las nuevas condiciones). El OPEX es variable: su coste unitario se mantiene, así que baja si baja la actividad. La amortización del CAPEX es fija a corto plazo: el total no cambia, solo se reparte de otra forma. Los gastos de estructura no cambian.</p>
+</section>
+
+<section class="sec wrap" id="metodo">
+  <div class="sec-head"><span class="num">09</span><div>
+    <p class="eyebrow">Metodología y validación</p>
+    <h2>Cada cifra se puede rastrear hasta su supuesto</h2>
+    <p class="sub">El proceso es reproducible de principio a fin con una semilla aleatoria fija.</p>
+  </div></div>
+  <div class="duo">
+    <div class="card">
+      <h4>Proceso</h4>
+      <ol class="pasos">
+        <li><b>Simular</b> 5.000 clientes con sus inductores: pedidos, líneas, entregas, visitas, incidencias, devoluciones y días de cobro <code>src/01_simular_clientes.py</code></li>
+        <li><b>Asignar</b> OPEX y amortización con costes unitarios ABC <code>src/02_asignar_costes.py</code></li>
+        <li><b>Validar</b> cuadres y coherencia; si algo falla, el proceso se detiene <code>src/03_validar.py</code></li>
+        <li><b>Escenarios</b> de referencia para cotejar el simulador <code>src/04_escenarios.py</code></li>
+        <li><b>Excel</b> con el mismo cálculo en fórmulas vivas <code>excel/Vertia_rentabilidad_clientes.xlsx</code></li>
+        <li><b>Web</b>: recalcula en el navegador y se coteja con Python <code>src/06_construir_web.py</code></li>
+      </ol>
+      <p class="foot">Todos los supuestos están en <code>src/config.py</code>. Reproducir: <code>python src/ejecutar_todo.py</code> y <code>node tests/test_modelo_js.js</code>.</p>
+    </div>
+    <div class="card"><h4>Comprobaciones</h4><div id="validaciones"></div></div>
+  </div>
+  <div class="card limites">
+    <h4>Limitaciones</h4>
+    <ul>
+      <li>Los datos son simulados: los resultados dependen de los supuestos de <code>config.py</code>. El caso enseña el método, no describe a ninguna empresa real.</li>
+      <li>El ABC asume que cada partida es proporcional a su inductor. En la realidad parte del coste es fijo a corto plazo, y por eso el simulador trata el CAPEX como fijo.</li>
+      <li>Un cliente no rentable no se elimina sin más: si se va, sus costes fijos se reparten entre los demás. Lo primero es revisar cómo se le sirve.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="wrap pie">
+  <span>Análisis, modelo y diseño: <b>Maikol Ferman</b> · Data Analyst</span>
+  <span class="muted">Caso ficticio · datos simulados · Python · Excel · JavaScript</span>
+</footer>
+<div id="tip" class="tip" role="status" aria-live="polite" hidden></div>
+</div>
+<script>/*__DATOS__*/</script>
+<script>/*__MODELO__*/</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
