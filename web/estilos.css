@@ -1,13 +1,13 @@
 .viz-root{
   color-scheme:light;
-  --paper:#f7f5f0; --card:#fffdf9; --ink:#17202b; --ink-2:#5a6270; --ink-3:#8a909a;
-  --rule:#e3ded4; --grid:#ebe6dc; --axis:#c5beb1;
+  --paper:#ffffff; --card:#f8f9fb; --ink:#17202b; --ink-2:#5a6270; --ink-3:#8a909a;
+  --rule:#e5e8ec; --grid:#e9ecf0; --axis:#c3c9d1;
   --accent:#1f3a5f; --accent-2:#3d5f8c; --accent-soft:#e3e9f1;
   --pos:#2370cd; --neg:#d6403f; --neg-tint:#efb7b3; --neutral:#b9bec6;
   --seg0:#6a4ce2; --seg1:#00a389; --seg2:#e08a00; --seg3:#e2508c;
   --on-seg0:#fff; --on-seg1:#fff; --on-seg2:#17202b; --on-seg3:#fff;
   --heat0:#eef4fc; --heat1:#0e3d7e; --heat-on:#fff;
-  --shadow:0 1px 0 rgba(23,32,43,.04),0 8px 24px -12px rgba(23,32,43,.12);
+  --shadow:none;
   --display:"Fraunces",Georgia,"Times New Roman",serif;
   --body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
